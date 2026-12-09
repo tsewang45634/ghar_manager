@@ -1,10 +1,5 @@
-
-
-
-
 import 'package:ghar_manager/pages/splash_page.dart';
 import 'package:material_ui/material_ui.dart';
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -13,8 +8,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: MyWidget(),
-
+      home: SplashPage(),
     );
   }
 }
