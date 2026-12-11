@@ -1,5 +1,7 @@
+import 'package:ghar_manager/model/signup_model.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ghar_manager/pages/dashboard_page.dart';
+
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -19,35 +21,7 @@ class _SignupPageState extends State<SignupPage> {
 
   String role = "Guest";
 
-  // Validate input fields
-  String? validateInput(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'This field is required';
-    }
-    return null;
-  }
-
-  // Validate email field
-  String? validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'This field is required';
-    }
-    if (!value.contains('@')) {
-      return 'Enter a valid email';
-    }
-    return null;
-  }
-
-  // Check that both passwords are the same
-  String? validateConfirmPassword(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'This field is required';
-    }
-    if (value != passwordController.text) {
-      return 'Passwords do not match';
-    }
-    return null;
-  }
+  final signupModel = SignupModel();
 
   @override
   void dispose() {
@@ -120,7 +94,7 @@ class _SignupPageState extends State<SignupPage> {
                     labelText: "Full Name",
                     border: OutlineInputBorder(),
                   ),
-                  validator: validateInput,
+                  validator: signupModel.validateInput,
                 ),
 
                 const SizedBox(height: 15),
@@ -132,7 +106,7 @@ class _SignupPageState extends State<SignupPage> {
                     labelText: "Email",
                     border: OutlineInputBorder(),
                   ),
-                  validator: validateEmail,
+                  validator: signupModel.validateEmail,
                 ),
 
                 const SizedBox(height: 15),
@@ -144,14 +118,14 @@ class _SignupPageState extends State<SignupPage> {
                     labelText: "Phone",
                     border: OutlineInputBorder(),
                   ),
-                  validator: validateInput,
+                  validator: signupModel.validateInput,
                 ),
 
                 const SizedBox(height: 15),
 
                 // Role dropdown
                 DropdownButtonFormField<String>(
-                  initialValue: role,
+                  value: role,
                   decoration: const InputDecoration(
                     labelText: "Sign up as",
                     border: OutlineInputBorder(),
@@ -187,7 +161,7 @@ class _SignupPageState extends State<SignupPage> {
                     labelText: "Password",
                     border: OutlineInputBorder(),
                   ),
-                  validator: validateInput,
+                  validator: signupModel.validateInput,
                 ),
 
                 const SizedBox(height: 15),
@@ -200,7 +174,12 @@ class _SignupPageState extends State<SignupPage> {
                     labelText: "Confirm Password",
                     border: OutlineInputBorder(),
                   ),
-                  validator: validateConfirmPassword,
+                  validator: (value) {
+                    return signupModel.validateConfirmPassword(
+                      value,
+                      passwordController.text,
+                    );
+                  },
                 ),
 
                 const SizedBox(height: 25),

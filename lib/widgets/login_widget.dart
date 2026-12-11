@@ -1,7 +1,8 @@
 import 'package:ghar_manager/model/login_model.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:ghar_manager/pages/signup_page.dart';
+import 'package:ghar_manager/widgets/signup_widget.dart';
 import 'package:ghar_manager/pages/dashboard_page.dart';
+
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
