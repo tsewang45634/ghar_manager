@@ -1,3 +1,4 @@
+import 'package:ghar_manager/model/login_model.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ghar_manager/pages/signup_page.dart';
 import 'package:ghar_manager/pages/dashboard_page.dart';
@@ -15,24 +16,7 @@ class _LoginPageState extends State<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
-  // Validate input fields
-  String? validateInput(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'This field is required';
-    }
-    return null;
-  }
-
-  // Validate email field
-  String? validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'This field is required';
-    }
-    if (!value.contains('@')) {
-      return 'Enter a valid email';
-    }
-    return null;
-  }
+  final loginModel = LoginModel();
 
   @override
   void dispose() {
@@ -134,7 +118,7 @@ class _LoginPageState extends State<LoginPage> {
                     labelText: "Email",
                     border: OutlineInputBorder(),
                   ),
-                  validator: validateEmail,
+                  validator: loginModel.validateEmail,
                 ),
 
                 const SizedBox(height: 15),
@@ -147,7 +131,7 @@ class _LoginPageState extends State<LoginPage> {
                     labelText: "Password",
                     border: OutlineInputBorder(),
                   ),
-                  validator: validateInput,
+                  validator: loginModel.validateInput,
                 ),
 
                 const SizedBox(height: 25),

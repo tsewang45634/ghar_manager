@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:ghar_manager/pages/login_page.dart';
+import 'package:ghar_manager/widgets/login_widget.dart';
 
 class OnboardingThree extends StatelessWidget {
   const OnboardingThree({super.key});
