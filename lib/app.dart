@@ -8,7 +8,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashPage(),
+
+      // Use the Figtree font in the whole app
+      theme: ThemeData(
+        fontFamily: "Figtree",
+      ),
+
+      home: const SplashPage(),
     );
   }
 }
