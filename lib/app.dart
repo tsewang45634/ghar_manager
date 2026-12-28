@@ -8,7 +8,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashPage(),
+      title: "Ghar Manager",
+      theme: ThemeData(fontFamily: 'Poppins'),
+      home: const SplashPage(),
     );
   }
 }
