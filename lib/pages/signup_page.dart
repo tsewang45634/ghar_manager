@@ -1,7 +1,39 @@
-import 'package:ghar_manager/model/signup_model.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:ghar_manager/pages/dashboard_page.dart';
+import 'package:ghar_manager/widgets/my_button.dart';
+import 'package:ghar_manager/widgets/my_textfield.dart';
+import 'package:material_ui/material_ui.dart';
 
+class SignupModel {
+  // Validate input fields
+  String? validateInput(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'This field is required';
+    }
+    return null;
+  }
+
+  // Validate email field
+  String? validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'This field is required';
+    }
+    if (!value.contains('@')) {
+      return 'Enter a valid email';
+    }
+    return null;
+  }
+
+  // Check that both passwords are the same
+  String? validateConfirmPassword(String? value, String password) {
+    if (value == null || value.isEmpty) {
+      return 'This field is required';
+    }
+    if (value != password) {
+      return 'Passwords do not match';
+    }
+    return null;
+  }
+}
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -39,9 +71,7 @@ class _SignupPageState extends State<SignupPage> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const DashboardPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const DashboardPage()),
     );
   }
 
@@ -50,7 +80,7 @@ class _SignupPageState extends State<SignupPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text("Sign Up"),
+        title: const MyText(text: "Sign Up"),
         centerTitle: true,
         backgroundColor: Colors.white,
       ),
@@ -64,8 +94,8 @@ class _SignupPageState extends State<SignupPage> {
               children: [
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Create Account",
+                  child: MyText(
+                    text: "Create Account",
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
@@ -76,12 +106,9 @@ class _SignupPageState extends State<SignupPage> {
 
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Fill in your details to get started",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey,
-                    ),
+                  child: MyText(
+                    text: "Fill in your details to get started",
+                    style: TextStyle(fontSize: 14, color: Colors.grey),
                   ),
                 ),
 
@@ -125,7 +152,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 // Role dropdown
                 DropdownButtonFormField<String>(
-                  value: role,
+                  initialValue: role,
                   decoration: const InputDecoration(
                     labelText: "Sign up as",
                     border: OutlineInputBorder(),
@@ -133,15 +160,15 @@ class _SignupPageState extends State<SignupPage> {
                   items: const [
                     DropdownMenuItem(
                       value: "Guest",
-                      child: Text("Guest"),
+                      child: MyText(text: "Guest"),
                     ),
                     DropdownMenuItem(
                       value: "Hotel Owner",
-                      child: Text("Hotel Owner"),
+                      child: MyText(text: "Hotel Owner"),
                     ),
                     DropdownMenuItem(
                       value: "Admin",
-                      child: Text("Admin"),
+                      child: MyText(text: "Admin"),
                     ),
                   ],
                   onChanged: (value) {
@@ -184,16 +211,17 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 25),
 
-                // Sign up button
+                // Sign up button (the theme keeps your blue colour)
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: signup,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF3A56E5),
-                      foregroundColor: Colors.white,
+                  child: FilledButtonTheme(
+                    data: FilledButtonThemeData(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF3A56E5),
+                        foregroundColor: Colors.white,
+                      ),
                     ),
-                    child: const Text("Sign Up"),
+                    child: MyButton(text: "Sign Up", onPressed: signup),
                   ),
                 ),
               ],

@@ -1,8 +1,29 @@
-import 'package:ghar_manager/model/login_model.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:ghar_manager/widgets/signup_widget.dart';
 import 'package:ghar_manager/pages/dashboard_page.dart';
+import 'package:ghar_manager/pages/signup_page.dart';
+import 'package:ghar_manager/widgets/my_button.dart';
+import 'package:ghar_manager/widgets/my_textfield.dart';
+import 'package:material_ui/material_ui.dart';
 
+class LoginModel {
+  // Validate input fields
+  String? validateInput(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'This field is required';
+    }
+    return null;
+  }
+
+  // Validate email field
+  String? validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'This field is required';
+    }
+    if (!value.contains('@')) {
+      return 'Enter a valid email';
+    }
+    return null;
+  }
+}
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -32,9 +53,7 @@ class _LoginPageState extends State<LoginPage> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const DashboardPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const DashboardPage()),
     );
   }
 
@@ -42,9 +61,7 @@ class _LoginPageState extends State<LoginPage> {
   void goToSignup() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const SignupPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const SignupPage()),
     );
   }
 
@@ -77,8 +94,8 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 15),
 
-                const Text(
-                  "Ghar Manager",
+                const MyText(
+                  text: "Ghar Manager",
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
@@ -90,23 +107,17 @@ class _LoginPageState extends State<LoginPage> {
 
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Login",
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  child: MyText(
+                    text: "Login",
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                 ),
 
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Welcome back, please login to continue",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey,
-                    ),
+                  child: MyText(
+                    text: "Welcome back, please login to continue",
+                    style: TextStyle(fontSize: 14, color: Colors.grey),
                   ),
                 ),
 
@@ -137,16 +148,17 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 25),
 
-                // Login button
+                // Login button (the theme keeps your blue colour)
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: login,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF3A56E5),
-                      foregroundColor: Colors.white,
+                  child: FilledButtonTheme(
+                    data: FilledButtonThemeData(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF3A56E5),
+                        foregroundColor: Colors.white,
+                      ),
                     ),
-                    child: const Text("Login"),
+                    child: MyButton(text: "Login", onPressed: login),
                   ),
                 ),
 
@@ -155,7 +167,7 @@ class _LoginPageState extends State<LoginPage> {
                 // Go to signup
                 TextButton(
                   onPressed: goToSignup,
-                  child: const Text("Don't have an account? Sign up"),
+                  child: const MyText(text: "Don't have an account? Sign up"),
                 ),
               ],
             ),

@@ -2,6 +2,8 @@ import 'package:ghar_manager/pages/bottom_pages/bookings_page.dart';
 import 'package:ghar_manager/pages/bottom_pages/home_page.dart';
 import 'package:ghar_manager/pages/bottom_pages/profile_page.dart';
 import 'package:ghar_manager/pages/bottom_pages/saved_page.dart';
+import 'package:ghar_manager/widgets/my_button.dart';
+import 'package:ghar_manager/widgets/my_textfield.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -100,7 +102,36 @@ class _DashboardPageState extends State<DashboardPage> {
         },
       ),
 
-      body: lstBottomScreen[_selectedIndex],
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Text and button, shown only on the Home tab
+          if (_selectedIndex == 0)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const MyText(
+                    text: "Your trips",
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const MyText(text: "Tsewang, here is what is next"),
+                  const SizedBox(height: 12),
+                  MyButton(
+                    text: "Booking details",
+                    onPressed: () {
+                      setState(() {
+                        _selectedIndex = 1; // opens Bookings
+                      });
+                    },
+                  ),
+                ],
+              ),
+            ),
+          Expanded(child: lstBottomScreen[_selectedIndex]),
+        ],
+      ),
     );
   }
 }

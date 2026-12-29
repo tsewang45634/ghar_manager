@@ -1,5 +1,5 @@
+import 'package:ghar_manager/pages/login_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:ghar_manager/widgets/login_widget.dart';
 
 class OnboardingThree extends StatelessWidget {
   const OnboardingThree({super.key});
@@ -8,9 +8,7 @@ class OnboardingThree extends StatelessWidget {
   void goToNext(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const LoginPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
     );
   }
 
@@ -55,10 +53,7 @@ class OnboardingThree extends StatelessWidget {
             const Text(
               "Save your favourite hotels and pay using your eSewa account.",
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 16, color: Colors.grey),
             ),
 
             const SizedBox(height: 30),
@@ -66,10 +61,7 @@ class OnboardingThree extends StatelessWidget {
             // Page number
             const Text(
               "3 / 3",
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 30),
