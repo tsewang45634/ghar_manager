@@ -48,10 +48,15 @@ class _SignupPageState extends State<SignupPage> {
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
+  final ageController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
-  String role = "Guest";
+  final hotelNameController = TextEditingController();
+  final hotelAddressController = TextEditingController();
+
+  String role = "User";
+  String gender = "Male";
 
   final signupModel = SignupModel();
 
@@ -60,8 +65,11 @@ class _SignupPageState extends State<SignupPage> {
     nameController.dispose();
     emailController.dispose();
     phoneController.dispose();
+    ageController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
+    hotelNameController.dispose();
+    hotelAddressController.dispose();
     super.dispose();
   }
 
@@ -114,7 +122,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 20),
 
-                // Full name
+                // Full Name
                 TextFormField(
                   controller: nameController,
                   decoration: const InputDecoration(
@@ -129,6 +137,7 @@ class _SignupPageState extends State<SignupPage> {
                 // Email
                 TextFormField(
                   controller: emailController,
+                  keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(
                     labelText: "Email",
                     border: OutlineInputBorder(),
@@ -141,6 +150,7 @@ class _SignupPageState extends State<SignupPage> {
                 // Phone
                 TextFormField(
                   controller: phoneController,
+                  keyboardType: TextInputType.phone,
                   decoration: const InputDecoration(
                     labelText: "Phone",
                     border: OutlineInputBorder(),
@@ -150,7 +160,49 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 15),
 
-                // Role dropdown
+                // Age
+                TextFormField(
+                  controller: ageController,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: "Age",
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: signupModel.validateInput,
+                ),
+
+                const SizedBox(height: 15),
+
+                // Gender
+                DropdownButtonFormField<String>(
+                  initialValue: gender,
+                  decoration: const InputDecoration(
+                    labelText: "Gender",
+                    border: OutlineInputBorder(),
+                  ),
+                  items: const [
+                    DropdownMenuItem(
+                      value: "Male",
+                      child: MyText(text: "Male"),
+                    ),
+                    DropdownMenuItem(
+                      value: "Female",
+                      child: MyText(text: "Female"),
+                    ),
+                    DropdownMenuItem(
+                      value: "Other",
+                      child: MyText(text: "Other"),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    setState(() {
+                      gender = value!;
+                    });
+                  },
+                ),
+                const SizedBox(height: 15),
+
+                // Role
                 DropdownButtonFormField<String>(
                   initialValue: role,
                   decoration: const InputDecoration(
@@ -159,8 +211,8 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                   items: const [
                     DropdownMenuItem(
-                      value: "Guest",
-                      child: MyText(text: "Guest"),
+                      value: "User",
+                      child: MyText(text: "User"),
                     ),
                     DropdownMenuItem(
                       value: "Hotel Owner",
@@ -178,6 +230,31 @@ class _SignupPageState extends State<SignupPage> {
                   },
                 ),
 
+                // Hotel Owner fields
+                if (role == "Hotel Owner") ...[
+                  const SizedBox(height: 15),
+
+                  TextFormField(
+                    controller: hotelNameController,
+                    decoration: const InputDecoration(
+                      labelText: "Hotel Name",
+                      border: OutlineInputBorder(),
+                    ),
+                    validator: signupModel.validateInput,
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  TextFormField(
+                    controller: hotelAddressController,
+                    decoration: const InputDecoration(
+                      labelText: "Hotel Address",
+                      border: OutlineInputBorder(),
+                    ),
+                    validator: signupModel.validateInput,
+                  ),
+                ],
+
                 const SizedBox(height: 15),
 
                 // Password
@@ -193,7 +270,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 15),
 
-                // Confirm password
+                // Confirm Password
                 TextFormField(
                   controller: confirmPasswordController,
                   obscureText: true,
@@ -211,7 +288,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: 25),
 
-                // Sign up button (the theme keeps your blue colour)
+                // Sign Up Button
                 SizedBox(
                   width: double.infinity,
                   child: FilledButtonTheme(
