@@ -5,7 +5,6 @@ import 'package:ghar_manager/widgets/my_textfield.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginModel {
-  // Validate input fields
   String? validateInput(String? value) {
     if (value == null || value.isEmpty) {
       return 'This field is required';
@@ -13,7 +12,6 @@ class LoginModel {
     return null;
   }
 
-  // Validate email field
   String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return 'This field is required';
@@ -47,7 +45,6 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  // Login and go to dashboard
   void login() {
     if (!formKey.currentState!.validate()) return;
 
@@ -57,7 +54,6 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  // Go to signup page
   void goToSignup() {
     Navigator.push(
       context,
@@ -68,25 +64,31 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF5F7FB),
 
-      body: Padding(
-        padding: const EdgeInsets.all(20),
+      body: SafeArea(
         child: SingleChildScrollView(
+          padding: const EdgeInsets.all(22),
+
           child: Form(
             key: formKey,
-            child: Column(
-              children: [
-                const SizedBox(height: 60),
 
-                // App logo
-                const Card(
-                  color: Color(0xFF527AAB),
-                  child: Padding(
-                    padding: EdgeInsets.all(15),
-                    child: Icon(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 45),
+
+                // App Logo
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF527AAB),
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: const Icon(
                       Icons.home_outlined,
-                      size: 40,
+                      size: 42,
                       color: Colors.white,
                     ),
                   ),
@@ -94,61 +96,105 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 15),
 
-                const MyText(
-                  text: "Ghar Manager",
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF456990),
+                const Center(
+                  child: MyText(
+                    text: "Ghar Manager",
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF456990),
+                    ),
                   ),
+                ),
+
+                const SizedBox(height: 45),
+
+                const MyText(
+                  text: "Welcome Back!",
+                  style: TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF26354A),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+
+                const MyText(
+                  text: "Login to continue managing your home.",
+                  style: TextStyle(fontSize: 14, color: Colors.grey),
                 ),
 
                 const SizedBox(height: 30),
 
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: MyText(
-                    text: "Login",
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                  ),
-                ),
-
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: MyText(
-                    text: "Welcome back, please login to continue",
-                    style: TextStyle(fontSize: 14, color: Colors.grey),
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
                 // Email
+                const MyText(
+                  text: "Email Address",
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                ),
+
+                const SizedBox(height: 8),
+
                 TextFormField(
                   controller: emailController,
-                  decoration: const InputDecoration(
-                    labelText: "Email",
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    hintText: "Enter your email",
+                    prefixIcon: const Icon(Icons.email_outlined),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFFE0E5ED)),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFF3A56E5)),
+                    ),
                   ),
                   validator: loginModel.validateEmail,
                 ),
 
-                const SizedBox(height: 15),
+                const SizedBox(height: 20),
 
                 // Password
+                const MyText(
+                  text: "Password",
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                ),
+
+                const SizedBox(height: 8),
+
                 TextFormField(
                   controller: passwordController,
                   obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: "Password",
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    hintText: "Enter your password",
+                    prefixIcon: const Icon(Icons.lock_outline),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFFE0E5ED)),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFF3A56E5)),
+                    ),
                   ),
                   validator: loginModel.validateInput,
                 ),
 
-                const SizedBox(height: 25),
+                const SizedBox(height: 30),
 
-                // Login button (the theme keeps your blue colour)
+                // Login Button
                 SizedBox(
                   width: double.infinity,
                   child: FilledButtonTheme(
@@ -156,18 +202,30 @@ class _LoginPageState extends State<LoginPage> {
                       style: FilledButton.styleFrom(
                         backgroundColor: const Color(0xFF3A56E5),
                         foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                     ),
                     child: MyButton(text: "Login", onPressed: login),
                   ),
                 ),
 
-                const SizedBox(height: 15),
+                const SizedBox(height: 20),
 
-                // Go to signup
-                TextButton(
-                  onPressed: goToSignup,
-                  child: const MyText(text: "Don't have an account? Sign up"),
+                // Signup
+                Center(
+                  child: TextButton(
+                    onPressed: goToSignup,
+                    child: const MyText(
+                      text: "Don't have an account? Sign up",
+                      style: TextStyle(
+                        color: Color(0xFF3A56E5),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),

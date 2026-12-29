@@ -4,7 +4,6 @@ import 'package:ghar_manager/widgets/my_textfield.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignupModel {
-  // Validate input fields
   String? validateInput(String? value) {
     if (value == null || value.isEmpty) {
       return 'This field is required';
@@ -12,7 +11,6 @@ class SignupModel {
     return null;
   }
 
-  // Validate email field
   String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return 'This field is required';
@@ -23,7 +21,6 @@ class SignupModel {
     return null;
   }
 
-  // Check that both passwords are the same
   String? validateConfirmPassword(String? value, String password) {
     if (value == null || value.isEmpty) {
       return 'This field is required';
@@ -73,7 +70,6 @@ class _SignupPageState extends State<SignupPage> {
     super.dispose();
   }
 
-  // Sign up and go to dashboard
   void signup() {
     if (!formKey.currentState!.validate()) return;
 
@@ -83,226 +79,301 @@ class _SignupPageState extends State<SignupPage> {
     );
   }
 
+  // Common input decoration
+  InputDecoration inputDecoration(String label, IconData icon) {
+    return InputDecoration(
+      labelText: label,
+      prefixIcon: Icon(icon, color: const Color(0xFF527AAB)),
+      filled: true,
+      fillColor: Colors.white,
+      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide.none,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Color(0xFFE0E5ED)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Color(0xFF3A56E5)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF5F7FB),
+
       appBar: AppBar(
-        title: const MyText(text: "Sign Up"),
+        title: const MyText(
+          text: "Create Account",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF456990),
+          ),
+        ),
         centerTitle: true,
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF5F7FB),
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Color(0xFF456990)),
       ),
 
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: SingleChildScrollView(
-          child: Form(
-            key: formKey,
-            child: Column(
-              children: [
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: MyText(
-                    text: "Create Account",
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF456990),
-                    ),
-                  ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(22),
+
+        child: Form(
+          key: formKey,
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 10),
+
+              const MyText(
+                text: "Create Your Account",
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF26354A),
                 ),
+              ),
 
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: MyText(
-                    text: "Fill in your details to get started",
-                    style: TextStyle(fontSize: 14, color: Colors.grey),
-                  ),
+              const SizedBox(height: 8),
+
+              const MyText(
+                text: "Fill in your details to get started.",
+                style: TextStyle(fontSize: 14, color: Colors.grey),
+              ),
+
+              const SizedBox(height: 25),
+
+              // Personal Information
+              const MyText(
+                text: "Personal Information",
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF456990),
                 ),
+              ),
 
-                const SizedBox(height: 20),
+              const SizedBox(height: 15),
 
-                // Full Name
-                TextFormField(
-                  controller: nameController,
-                  decoration: const InputDecoration(
-                    labelText: "Full Name",
-                    border: OutlineInputBorder(),
-                  ),
-                  validator: signupModel.validateInput,
+              // Full Name
+              TextFormField(
+                controller: nameController,
+                decoration: inputDecoration("Full Name", Icons.person_outline),
+                validator: signupModel.validateInput,
+              ),
+
+              const SizedBox(height: 15),
+
+              // Email
+              TextFormField(
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: inputDecoration(
+                  "Email Address",
+                  Icons.email_outlined,
                 ),
+                validator: signupModel.validateEmail,
+              ),
 
-                const SizedBox(height: 15),
+              const SizedBox(height: 15),
 
-                // Email
-                TextFormField(
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: "Email",
-                    border: OutlineInputBorder(),
-                  ),
-                  validator: signupModel.validateEmail,
+              // Phone
+              TextFormField(
+                controller: phoneController,
+                keyboardType: TextInputType.phone,
+                decoration: inputDecoration(
+                  "Phone Number",
+                  Icons.phone_outlined,
                 ),
+                validator: signupModel.validateInput,
+              ),
 
-                const SizedBox(height: 15),
+              const SizedBox(height: 15),
 
-                // Phone
-                TextFormField(
-                  controller: phoneController,
-                  keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
-                    labelText: "Phone",
-                    border: OutlineInputBorder(),
-                  ),
-                  validator: signupModel.validateInput,
+              // Age
+              TextFormField(
+                controller: ageController,
+                keyboardType: TextInputType.number,
+                decoration: inputDecoration(
+                  "Age",
+                  Icons.calendar_today_outlined,
                 ),
+                validator: signupModel.validateInput,
+              ),
 
-                const SizedBox(height: 15),
+              const SizedBox(height: 15),
 
-                // Age
-                TextFormField(
-                  controller: ageController,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: "Age",
-                    border: OutlineInputBorder(),
+              // Gender
+              DropdownButtonFormField<String>(
+                initialValue: gender,
+                decoration: inputDecoration("Gender", Icons.people_outline),
+                items: const [
+                  DropdownMenuItem(
+                    value: "Male",
+                    child: MyText(text: "Male"),
                   ),
-                  validator: signupModel.validateInput,
-                ),
-
-                const SizedBox(height: 15),
-
-                // Gender
-                DropdownButtonFormField<String>(
-                  initialValue: gender,
-                  decoration: const InputDecoration(
-                    labelText: "Gender",
-                    border: OutlineInputBorder(),
+                  DropdownMenuItem(
+                    value: "Female",
+                    child: MyText(text: "Female"),
                   ),
-                  items: const [
-                    DropdownMenuItem(
-                      value: "Male",
-                      child: MyText(text: "Male"),
-                    ),
-                    DropdownMenuItem(
-                      value: "Female",
-                      child: MyText(text: "Female"),
-                    ),
-                    DropdownMenuItem(
-                      value: "Other",
-                      child: MyText(text: "Other"),
-                    ),
-                  ],
-                  onChanged: (value) {
-                    setState(() {
-                      gender = value!;
-                    });
-                  },
-                ),
-                const SizedBox(height: 15),
-
-                // Role
-                DropdownButtonFormField<String>(
-                  initialValue: role,
-                  decoration: const InputDecoration(
-                    labelText: "Sign up as",
-                    border: OutlineInputBorder(),
-                  ),
-                  items: const [
-                    DropdownMenuItem(
-                      value: "User",
-                      child: MyText(text: "User"),
-                    ),
-                    DropdownMenuItem(
-                      value: "Hotel Owner",
-                      child: MyText(text: "Hotel Owner"),
-                    ),
-                    DropdownMenuItem(
-                      value: "Admin",
-                      child: MyText(text: "Admin"),
-                    ),
-                  ],
-                  onChanged: (value) {
-                    setState(() {
-                      role = value!;
-                    });
-                  },
-                ),
-
-                // Hotel Owner fields
-                if (role == "Hotel Owner") ...[
-                  const SizedBox(height: 15),
-
-                  TextFormField(
-                    controller: hotelNameController,
-                    decoration: const InputDecoration(
-                      labelText: "Hotel Name",
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: signupModel.validateInput,
-                  ),
-
-                  const SizedBox(height: 15),
-
-                  TextFormField(
-                    controller: hotelAddressController,
-                    decoration: const InputDecoration(
-                      labelText: "Hotel Address",
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: signupModel.validateInput,
+                  DropdownMenuItem(
+                    value: "Other",
+                    child: MyText(text: "Other"),
                   ),
                 ],
+                onChanged: (value) {
+                  setState(() {
+                    gender = value!;
+                  });
+                },
+              ),
+
+              const SizedBox(height: 25),
+
+              // Account Type
+              const MyText(
+                text: "Account Type",
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF456990),
+                ),
+              ),
+
+              const SizedBox(height: 15),
+
+              DropdownButtonFormField<String>(
+                initialValue: role,
+                decoration: inputDecoration(
+                  "Sign up as",
+                  Icons.account_circle_outlined,
+                ),
+                items: const [
+                  DropdownMenuItem(
+                    value: "User",
+                    child: MyText(text: "User"),
+                  ),
+                  DropdownMenuItem(
+                    value: "Hotel Owner",
+                    child: MyText(text: "Hotel Owner"),
+                  ),
+                  DropdownMenuItem(
+                    value: "Admin",
+                    child: MyText(text: "Admin"),
+                  ),
+                ],
+                onChanged: (value) {
+                  setState(() {
+                    role = value!;
+                  });
+                },
+              ),
+
+              // Hotel Owner Information
+              if (role == "Hotel Owner") ...[
+                const SizedBox(height: 25),
+
+                const MyText(
+                  text: "Hotel Information",
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF456990),
+                  ),
+                ),
 
                 const SizedBox(height: 15),
 
-                // Password
                 TextFormField(
-                  controller: passwordController,
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: "Password",
-                    border: OutlineInputBorder(),
+                  controller: hotelNameController,
+                  decoration: inputDecoration(
+                    "Hotel Name",
+                    Icons.hotel_outlined,
                   ),
                   validator: signupModel.validateInput,
                 ),
 
                 const SizedBox(height: 15),
 
-                // Confirm Password
                 TextFormField(
-                  controller: confirmPasswordController,
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: "Confirm Password",
-                    border: OutlineInputBorder(),
+                  controller: hotelAddressController,
+                  decoration: inputDecoration(
+                    "Hotel Address",
+                    Icons.location_on_outlined,
                   ),
-                  validator: (value) {
-                    return signupModel.validateConfirmPassword(
-                      value,
-                      passwordController.text,
-                    );
-                  },
-                ),
-
-                const SizedBox(height: 25),
-
-                // Sign Up Button
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButtonTheme(
-                    data: FilledButtonThemeData(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF3A56E5),
-                        foregroundColor: Colors.white,
-                      ),
-                    ),
-                    child: MyButton(text: "Sign Up", onPressed: signup),
-                  ),
+                  validator: signupModel.validateInput,
                 ),
               ],
-            ),
+
+              const SizedBox(height: 25),
+
+              // Security Information
+              const MyText(
+                text: "Security",
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF456990),
+                ),
+              ),
+
+              const SizedBox(height: 15),
+
+              // Password
+              TextFormField(
+                controller: passwordController,
+                obscureText: true,
+                decoration: inputDecoration("Password", Icons.lock_outline),
+                validator: signupModel.validateInput,
+              ),
+
+              const SizedBox(height: 15),
+
+              // Confirm Password
+              TextFormField(
+                controller: confirmPasswordController,
+                obscureText: true,
+                decoration: inputDecoration(
+                  "Confirm Password",
+                  Icons.lock_reset_outlined,
+                ),
+                validator: (value) {
+                  return signupModel.validateConfirmPassword(
+                    value,
+                    passwordController.text,
+                  );
+                },
+              ),
+
+              const SizedBox(height: 30),
+
+              // Sign Up Button
+              SizedBox(
+                width: double.infinity,
+                child: FilledButtonTheme(
+                  data: FilledButtonThemeData(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF3A56E5),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                  child: MyButton(text: "Create Account", onPressed: signup),
+                ),
+              ),
+
+              const SizedBox(height: 20),
+            ],
           ),
         ),
       ),
