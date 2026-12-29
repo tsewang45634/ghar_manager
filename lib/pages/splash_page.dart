@@ -8,9 +8,7 @@ class SplashPage extends StatelessWidget {
   void goToOnboarding(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const OnboardingOne(),
-      ),
+      MaterialPageRoute(builder: (context) => const OnboardingOne()),
     );
   }
 
@@ -29,11 +27,7 @@ class SplashPage extends StatelessWidget {
               color: Color(0xFF527AAB),
               child: Padding(
                 padding: EdgeInsets.all(20),
-                child: Icon(
-                  Icons.home_outlined,
-                  size: 60,
-                  color: Colors.white,
-                ),
+                child: Icon(Icons.home_outlined, size: 60, color: Colors.white),
               ),
             ),
 
@@ -54,10 +48,7 @@ class SplashPage extends StatelessWidget {
             // Tagline
             const Text(
               "Book and manage hotels/apartments in Nepal",
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.white,
-              ),
+              style: TextStyle(fontSize: 16, color: Colors.white),
             ),
 
             const SizedBox(height: 60),
