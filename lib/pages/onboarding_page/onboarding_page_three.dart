@@ -1,4 +1,5 @@
 import 'package:ghar_manager/pages/login_page.dart';
+import 'package:ghar_manager/theme/app_color.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingThree extends StatelessWidget {
@@ -24,13 +25,13 @@ class OnboardingThree extends StatelessWidget {
           children: [
             // Picture icon
             const Card(
-              color: Color(0xFFC5D7F0),
+              color: AppColor.bell,
               child: Padding(
                 padding: EdgeInsets.all(40),
                 child: Icon(
                   Icons.favorite_border,
                   size: 100,
-                  color: Color(0xFF456990),
+                  color: AppColor.heading,
                 ),
               ),
             ),
@@ -43,7 +44,7 @@ class OnboardingThree extends StatelessWidget {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF456990),
+                color: AppColor.heading,
               ),
             ),
 
@@ -74,7 +75,7 @@ class OnboardingThree extends StatelessWidget {
                   goToNext(context);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3A56E5),
+                  backgroundColor: AppColor.primary,
                   foregroundColor: Colors.white,
                 ),
                 child: const Text("Get Started"),

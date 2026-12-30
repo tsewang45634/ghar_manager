@@ -2,6 +2,7 @@ import 'package:ghar_manager/pages/bottom_pages/bookings_page.dart';
 import 'package:ghar_manager/pages/bottom_pages/home_page.dart';
 import 'package:ghar_manager/pages/bottom_pages/profile_page.dart';
 import 'package:ghar_manager/pages/bottom_pages/saved_page.dart';
+import 'package:ghar_manager/theme/app_color.dart';
 import 'package:ghar_manager/widgets/my_button.dart';
 import 'package:ghar_manager/widgets/my_textfield.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,7 +39,7 @@ class _DashboardPageState extends State<DashboardPage> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFF527AAB),
+                color: AppColor.logo,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Icon(Icons.home_outlined, color: Colors.white),
@@ -62,7 +63,7 @@ class _DashboardPageState extends State<DashboardPage> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: const Color(0xFFC5D7F0),
+              color: AppColor.bell,
               borderRadius: BorderRadius.circular(25),
             ),
             child: const Icon(Icons.notifications_outlined),
@@ -93,7 +94,7 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ],
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF3A56E5),
+        selectedItemColor: AppColor.primary,
         currentIndex: _selectedIndex,
         onTap: (index) {
           setState(() {

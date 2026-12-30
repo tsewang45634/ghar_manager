@@ -1,4 +1,5 @@
 import 'package:ghar_manager/model/hotel_model.dart';
+import 'package:ghar_manager/theme/app_color.dart';
 import 'package:ghar_manager/widgets/hotel_card.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,7 +36,7 @@ class HomePage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: const Color(0xFF456990),
+              color: AppColor.heading,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -124,7 +125,7 @@ class HomePage extends StatelessWidget {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(5),
                           ),
-                          backgroundColor: const Color(0xFF3A56E5),
+                          backgroundColor: AppColor.primary,
                           foregroundColor: Colors.white,
                         ),
                         child: const Text("Booking details"),
@@ -139,7 +140,7 @@ class HomePage extends StatelessWidget {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(5),
                           ),
-                          backgroundColor: const Color(0xFF3A56E5),
+                          backgroundColor: AppColor.primary,
                           foregroundColor: Colors.white,
                         ),
                         child: const Text("Cancel stay"),
@@ -160,7 +161,7 @@ class HomePage extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFC5D7F0),
+                    color: AppColor.bell,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: const Column(
@@ -190,7 +191,7 @@ class HomePage extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFC5D7F0),
+                    color: AppColor.bell,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: const Column(
@@ -246,9 +247,9 @@ class HomePage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFAF9),
+              color: AppColor.cardFill,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFF0E0E0)),
+              border: Border.all(color: AppColor.cardBorder),
             ),
             child: Row(
               children: [
@@ -278,7 +279,7 @@ class HomePage extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFCFC3C3),
+                    color: AppColor.newLabel,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: const Text("new", style: TextStyle(fontSize: 13)),

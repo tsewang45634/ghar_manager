@@ -1,5 +1,5 @@
-
 import 'package:ghar_manager/pages/onboarding_page/onboarding_page_two.dart';
+import 'package:ghar_manager/theme/app_color.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingOne extends StatelessWidget {
@@ -9,9 +9,7 @@ class OnboardingOne extends StatelessWidget {
   void goToNext(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const OnboardingTwo(),
-      ),
+      MaterialPageRoute(builder: (context) => const OnboardingTwo()),
     );
   }
 
@@ -27,13 +25,13 @@ class OnboardingOne extends StatelessWidget {
           children: [
             // Picture icon
             const Card(
-              color: Color(0xFFC5D7F0),
+              color: AppColor.bell,
               child: Padding(
                 padding: EdgeInsets.all(40),
                 child: Icon(
                   Icons.hotel_outlined,
                   size: 100,
-                  color: Color(0xFF456990),
+                  color: AppColor.heading,
                 ),
               ),
             ),
@@ -46,7 +44,7 @@ class OnboardingOne extends StatelessWidget {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF456990),
+                color: AppColor.heading,
               ),
             ),
 
@@ -56,10 +54,7 @@ class OnboardingOne extends StatelessWidget {
             const Text(
               "Find hotels and apartments in Kathmandu, Pokhara and Lalitpur with prices in Nepali rupees.",
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 16, color: Colors.grey),
             ),
 
             const SizedBox(height: 30),
@@ -67,10 +62,7 @@ class OnboardingOne extends StatelessWidget {
             // Page number
             const Text(
               "1 / 3",
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 30),
@@ -83,7 +75,7 @@ class OnboardingOne extends StatelessWidget {
                   goToNext(context);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3A56E5),
+                  backgroundColor: AppColor.primary,
                   foregroundColor: Colors.white,
                 ),
                 child: const Text("Next"),

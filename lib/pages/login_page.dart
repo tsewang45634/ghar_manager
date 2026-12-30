@@ -1,5 +1,6 @@
 import 'package:ghar_manager/pages/dashboard_page.dart';
 import 'package:ghar_manager/pages/signup_page.dart';
+import 'package:ghar_manager/theme/app_color.dart';
 import 'package:ghar_manager/widgets/my_button.dart';
 import 'package:ghar_manager/widgets/my_textfield.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,7 +65,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FB),
+      backgroundColor: AppColor.formBackground,
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -83,7 +84,7 @@ class _LoginPageState extends State<LoginPage> {
                   child: Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF527AAB),
+                      color: AppColor.logo,
                       borderRadius: BorderRadius.circular(18),
                     ),
                     child: const Icon(
@@ -102,7 +103,7 @@ class _LoginPageState extends State<LoginPage> {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF456990),
+                      color: AppColor.heading,
                     ),
                   ),
                 ),
@@ -114,7 +115,7 @@ class _LoginPageState extends State<LoginPage> {
                   style: TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF26354A),
+                    color: AppColor.title,
                   ),
                 ),
 
@@ -148,11 +149,11 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFFE0E5ED)),
+                      borderSide: const BorderSide(color: AppColor.fieldBorder),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFF3A56E5)),
+                      borderSide: const BorderSide(color: AppColor.primary),
                     ),
                   ),
                   validator: loginModel.validateEmail,
@@ -182,11 +183,11 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFFE0E5ED)),
+                      borderSide: const BorderSide(color: AppColor.fieldBorder),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFF3A56E5)),
+                      borderSide: const BorderSide(color: AppColor.primary),
                     ),
                   ),
                   validator: loginModel.validateInput,
@@ -200,7 +201,7 @@ class _LoginPageState extends State<LoginPage> {
                   child: FilledButtonTheme(
                     data: FilledButtonThemeData(
                       style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF3A56E5),
+                        backgroundColor: AppColor.primary,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
@@ -221,7 +222,7 @@ class _LoginPageState extends State<LoginPage> {
                     child: const MyText(
                       text: "Don't have an account? Sign up",
                       style: TextStyle(
-                        color: Color(0xFF3A56E5),
+                        color: AppColor.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

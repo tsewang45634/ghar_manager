@@ -1,4 +1,5 @@
 import 'package:ghar_manager/pages/dashboard_page.dart';
+import 'package:ghar_manager/theme/app_color.dart';
 import 'package:ghar_manager/widgets/my_button.dart';
 import 'package:ghar_manager/widgets/my_textfield.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,7 +84,7 @@ class _SignupPageState extends State<SignupPage> {
   InputDecoration inputDecoration(String label, IconData icon) {
     return InputDecoration(
       labelText: label,
-      prefixIcon: Icon(icon, color: const Color(0xFF527AAB)),
+      prefixIcon: Icon(icon, color: AppColor.logo),
       filled: true,
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
@@ -93,11 +94,11 @@ class _SignupPageState extends State<SignupPage> {
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFE0E5ED)),
+        borderSide: const BorderSide(color: AppColor.fieldBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFF3A56E5)),
+        borderSide: const BorderSide(color: AppColor.primary),
       ),
     );
   }
@@ -105,20 +106,20 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FB),
+      backgroundColor: AppColor.formBackground,
 
       appBar: AppBar(
         title: const MyText(
           text: "Create Account",
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Color(0xFF456990),
+            color: AppColor.heading,
           ),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xFFF5F7FB),
+        backgroundColor: AppColor.formBackground,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Color(0xFF456990)),
+        iconTheme: const IconThemeData(color: AppColor.heading),
       ),
 
       body: SingleChildScrollView(
@@ -137,7 +138,7 @@ class _SignupPageState extends State<SignupPage> {
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF26354A),
+                  color: AppColor.title,
                 ),
               ),
 
@@ -156,7 +157,7 @@ class _SignupPageState extends State<SignupPage> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF456990),
+                  color: AppColor.heading,
                 ),
               ),
 
@@ -243,7 +244,7 @@ class _SignupPageState extends State<SignupPage> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF456990),
+                  color: AppColor.heading,
                 ),
               ),
 
@@ -285,7 +286,7 @@ class _SignupPageState extends State<SignupPage> {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF456990),
+                    color: AppColor.heading,
                   ),
                 ),
 
@@ -320,7 +321,7 @@ class _SignupPageState extends State<SignupPage> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF456990),
+                  color: AppColor.heading,
                 ),
               ),
 
@@ -360,7 +361,7 @@ class _SignupPageState extends State<SignupPage> {
                 child: FilledButtonTheme(
                   data: FilledButtonThemeData(
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF3A56E5),
+                      backgroundColor: AppColor.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
